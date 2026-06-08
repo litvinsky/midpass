@@ -19,6 +19,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'midpass.urls'
+WSGI_APPLICATION = 'midpass.wsgi.application'
 
 TEMPLATES = [
     {
