@@ -1,2 +1,14 @@
+[project]
+name = "midpass"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "Django==4.2.30",
+    "APScheduler==3.11.2",
+    "requests==2.32.5",
+    "tzlocal==5.3.1",
+    "gunicorn==22.0.0",
+]
+
 [tool.vercel]
 entrypoint = "midpass.wsgi:application"
