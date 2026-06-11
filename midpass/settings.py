@@ -36,12 +36,27 @@ TEMPLATES = [
     },
 ]
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': Path(os.environ.get('DB_PATH', BASE_DIR / 'db.sqlite3')),
+def _database_config():
+    if url := os.environ.get('DATABASE_URL'):
+        import dj_database_url
+        return {'default': dj_database_url.config(default=url, conn_max_age=600)}
+
+    if os.environ.get('VERCEL'):
+        db_path = Path('/tmp/db.sqlite3')
+    elif db_path_env := os.environ.get('DB_PATH'):
+        db_path = Path(db_path_env)
+    else:
+        db_path = BASE_DIR / 'db.sqlite3'
+
+    return {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': db_path,
+        }
     }
-}
+
+
+DATABASES = _database_config()
 
 STATIC_URL = '/static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
