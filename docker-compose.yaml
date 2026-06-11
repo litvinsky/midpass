@@ -4,10 +4,11 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - db_data:/app/db.sqlite3
+      - db_data:/app/data
     restart: unless-stopped
     environment:
       - DJANGO_SETTINGS_MODULE=midpass.settings
+      - DB_PATH=/app/data/db.sqlite3
 
 volumes:
   db_data:

@@ -39,6 +39,14 @@ def index(request):
         else:
             history = list(StatusSnapshot.objects.filter(uid=uid)[:50])
             latest = history[0] if history else None
+            # Auto-fetch from API if this UID has never been checked
+            if not history:
+                snap, err = fetch_and_save(uid)
+                if err:
+                    error = f"Не удалось получить данные с сервера МИД: {err}"
+                else:
+                    latest = snap
+                    history = [snap]
 
     status_color = "#6366F1"
     if latest and latest.passport_status_color:
